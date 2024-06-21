@@ -4,16 +4,12 @@ function gettext() {
 }
 function speak(text) {
   const text_speak = new SpeechSynthesisUtterance(text);
-  // const voices = speechSynthesis.getVoices();
   text_speak.rate = 1;
   text_speak.volume = 2;
   text_speak.pitch = 1;
-  //text_speak.voice = voices[3];
   window.speechSynthesis.speak(text_speak);
-  console.log(text_speak);
 }
-const SpeechRecognition =
-  window.SpeechRecognition || window.webkitSpeechRecognition;
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 const recognition = new SpeechRecognition();
 recognition.onresult = (event) => {
   const currentIndex = event.resultIndex;
@@ -26,8 +22,7 @@ recognition.onresult = (event) => {
   )
     speak("Bharathikannan Sir");
   else if (
-    message.includes("tell my date of birth") ||
-    message.includes("date of birth")
+    message.includes("tell my date of birth")
   )
     speak("17 February 2003 Sir");
   else if (message.includes("hey are you there")) speak("I am here for u Sir");
@@ -50,18 +45,31 @@ recognition.onresult = (event) => {
     console.log(words);
     let value = eval(words);
     speak(value + " SIR");
+  } 
+  else if (
+    message.includes("about your boss") ||
+    message.includes("about bharathi")
+  ) {
+    speak("bharathikannan is my boss. The person who developed me. He completed his bachlor's degree in mechanical engineering. He is good at java and react. He also completed N5 level in Japanease")
   } else if (
     message.includes("who are you") ||
     message.includes("tell about you")
   ) {
-    speak("I AM VASH. A VOICE ASSISTANT . DEVELOPED BY SBK THE MECHANIC SIR");
+    speak(
+      "I am VASH. A voice assistant developed by bharathikannan. I am fully developed by a Web speech API interface in Javascript"
+    );
   } else if (message.includes("about tcs")) {
     speak(
       "Tata Consultancy Services Limited (TCS) is an Indian multinational information technology (IT) services and consulting company headquartered in Mumbai. It is a part of the Tata Group and operates in 150 locations across 46 countries."
     );
   } else if (message.includes("founder of tcs")) {
     speak("Faquir Chand Kohli and JRD Tata");
-  } else if (message.includes("tagline of tcs")) {
+  } 
+  else if(message.includes("services of tcs"))
+    {
+      speak("TCS provides so many services.Particularly Artificial Intelligence,cybersecurity,Network solutions and services,cloud data analytics,consulting,IOT and Digital engineering");
+    }
+  else if (message.includes("tagline of tcs")) {
     speak("Experience Certainty");
   } else speak("make me more intelligent");
 };
