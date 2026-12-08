@@ -3,32 +3,105 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VASH</title>
+    <meta name="theme-color" content="#030b12">
+    <title>VASH | Voice Interface</title>
     <link rel="stylesheet" href="index.css">
-    <link rel="icon" type="png" href="icons8-iron-man-48.png">
+    <link rel="icon" type="image/png" href="icons8-iron-man-48.png">
 </head>
 <body>
     <div class="fullpage">
-    <div class="text">VASH</div>
-    <div class="tex">VOICE ASSISTANT</div>
-    <div class="reactor-container" onclick="gettext()" type="button">
-        <div class="reactor-container-inner circle abs-center"></div>
-            <div class="tunnel circle abs-center"></div>
-            <div class="core-wrapper circle abs-center"></div>
-            <div class="core-outer circle abs-center"></div>
-            <div class="core-inner circle abs-center"></div>
-            <div class="coil-container">
-                <div class="coil coil-1"></div>
-                <div class="coil coil-2"></div>
-                <div class="coil coil-3"></div>
-                <div class="coil coil-4"></div>
-                <div class="coil coil-5"></div>
-                <div class="coil coil-6"></div>
-                <div class="coil coil-7"></div>
-                <div class="coil coil-8"></div>
-            </div>
-    </div>   
-</div>
+        <div class="hud-grid" aria-hidden="true"></div>
+        <header class="topbar">
+            <a class="brand" href="#top" aria-label="VASH home">
+                <span class="brand-mark">V</span>
+                <span class="brand-name">VASH<span class="brand-divider">/</span><span class="brand-subtitle">VOICE SYSTEM</span></span>
+            </a>
+            <div class="system-state"><span class="state-light" aria-hidden="true"></span><span id="interface-state">INTERFACE READY</span></div>
+        </header>
+
+        <main id="top" class="dashboard">
+            <section class="hero" aria-labelledby="page-title">
+                <div class="hero-lockup">
+                    <figure class="assistant-face">
+                        <img src="iron-man-face.jpg" alt="Iron Man in his armor" width="720" height="720">
+                        <span class="face-scanline" aria-hidden="true"></span>
+                        <span class="face-reticle" aria-hidden="true"></span>
+                        <figcaption>VASH <span>CORE ID</span></figcaption>
+                    </figure>
+                    <div class="hero-copy">
+                        <p class="eyebrow"><span></span> PERSONAL AI INTERFACE <span class="eyebrow-line"></span> V.01</p>
+                        <h1 class="text" id="page-title">VASH</h1>
+                        <p class="tex">VOICE ASSISTANT <span class="title-divider">/</span> READY FOR INPUT</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="interface-grid" aria-label="VASH voice interface">
+                <aside class="side-panel left-panel" aria-label="System information">
+                    <div class="panel-heading"><span class="panel-index">01</span> SYSTEM</div>
+                    <div class="readout"><span class="readout-label">VOICE ENGINE</span><span class="readout-value"><i></i> ACTIVE</span></div>
+                    <div class="readout"><span class="readout-label">INPUT MODE</span><span class="readout-value">VOICE</span></div>
+                    <div class="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    <p class="panel-note">TAP THE CORE<br>TO BEGIN A SESSION</p>
+                </aside>
+
+                <div class="reactor-stage">
+                    <div class="stage-label stage-label-top"><span>ARC REACTOR</span><span>MK · 01</span></div>
+                    <div class="reactor-orbit orbit-one" aria-hidden="true"></div>
+                    <div class="reactor-orbit orbit-two" aria-hidden="true"></div>
+                    <div class="reactor-crosshair crosshair-top" aria-hidden="true"></div>
+                    <div class="reactor-crosshair crosshair-bottom" aria-hidden="true"></div>
+                    <button class="reactor-container" onclick="gettext()" type="button" aria-label="Start listening to a voice command">
+                        <span class="reactor-container-inner circle abs-center"></span>
+                        <span class="tunnel circle abs-center"></span>
+                        <span class="core-wrapper circle abs-center"></span>
+                        <span class="core-outer circle abs-center"></span>
+                        <span class="core-inner circle abs-center"></span>
+                        <span class="coil-container" aria-hidden="true">
+                            <span class="coil coil-1"></span>
+                            <span class="coil coil-2"></span>
+                            <span class="coil coil-3"></span>
+                            <span class="coil coil-4"></span>
+                            <span class="coil coil-5"></span>
+                            <span class="coil coil-6"></span>
+                            <span class="coil coil-7"></span>
+                            <span class="coil coil-8"></span>
+                        </span>
+                        <span class="reactor-prompt" id="reactor-prompt">TAP TO SPEAK</span>
+                    </button>
+                    <div class="stage-label stage-label-bottom"><span>POWER CORE</span><span>100% <i></i></span></div>
+                </div>
+
+                <aside class="side-panel right-panel" aria-label="Voice command guidance">
+                    <div class="panel-heading"><span class="panel-index">02</span> COMMANDS</div>
+                    <p class="command-intro">SPEAK NATURALLY</p>
+                    <ul class="command-list">
+                        <li>“What time is it?”</li>
+                        <li>“Tell me the weather”</li>
+                        <li>“Search for ...”</li>
+                    </ul>
+                    <div class="signal-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </aside>
+            </section>
+
+            <section class="conversation" aria-live="polite" aria-label="Voice assistant conversation">
+                <div class="conversation-topline"><span class="conversation-title"><span class="conversation-dot"></span> LIVE TRANSCRIPT</span><span class="conversation-caption">VOICE SESSION</span></div>
+                <p class="conversation-status" id="conversation-status">Click the reactor and start speaking.</p>
+                <div class="conversation-messages">
+                    <article class="conversation-message">
+                        <h2><span class="message-marker">IN</span> YOU SAID</h2>
+                        <p id="recognized-text">Your recognized speech will appear here.</p>
+                    </article>
+                    <article class="conversation-message assistant-message">
+                        <h2><span class="message-marker">AI</span> VASH REPLIED</h2>
+                        <p id="assistant-reply">VASH's response will appear here.</p>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer"><span>VASH <b>·</b> PERSONAL VOICE ASSISTANT</span><span>SECURE LOCAL INTERFACE <i></i></span></footer>
+    </div>
+    <script src="app.js"></script>
 </body>
-<script src = "app.js"></script>
 </html>
